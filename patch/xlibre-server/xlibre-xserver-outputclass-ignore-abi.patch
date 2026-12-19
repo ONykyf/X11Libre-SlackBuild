@@ -123,7 +123,7 @@
      }
  
      for (i = 0; i < xf86_num_platform_devices; i++) {
-+        struct xf86_platform_device *dev = &xf86_platform_devices[i];
++        struct xf86_platform_device *dev = xf86_platform_devices[i];
          char *busid = xf86_platform_odev_attributes(i)->busid;
  
          if (pci && busid && (strncmp(busid, "pci:", 4) == 0)) {

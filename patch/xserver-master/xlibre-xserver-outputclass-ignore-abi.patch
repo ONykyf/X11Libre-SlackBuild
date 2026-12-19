@@ -119,11 +119,12 @@
  {
 --- xserver-xlibre-xserver-25.1.0/hw/xfree86/common/xf86platformBus.c.orig	2025-12-21 16:53:30.000000000 +0200
 +++ xserver-xlibre-xserver-25.1.0/hw/xfree86/common/xf86platformBus.c	2025-12-26 00:03:54.299312042 +0200
-@@ -267,6 +267,7 @@
+@@ -279,7 +279,8 @@
      }
  
+     char *path = NULL;
      for (i = 0; i < xf86_num_platform_devices; i++) {
-+        struct xf86_platform_device *dev = &xf86_platform_devices[i];
++        struct xf86_platform_device *dev = xf86_platform_devices[i];
          char *busid = xf86_platform_odev_attributes(i)->busid;
  
          if (pci && busid && (strncmp(busid, "pci:", 4) == 0)) {

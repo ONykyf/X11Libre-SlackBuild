@@ -149,15 +149,6 @@
                  }
                  else {
                      LogMessageVerb(X_INFO, 1,
-@@ -765,7 +866,7 @@
-                 }
-                 LogMessageVerb(X_INFO, 1,
-                     "  PCI bus id %u@%u:%u:%u has already been claimed by \"%s\".\n",
--                    pci_ptr->domain, pci_ptr->bus, pci_ptr->dev, pci_ptr->func, 
-+                    pci_ptr->domain, pci_ptr->bus, pci_ptr->dev, pci_ptr->func,
-                     pent->devices[0]->identifier);
-                 return FALSE;
-             }
 @@ -819,6 +920,9 @@
  #endif
          if (pent->bus.type == BUS_NONE) {
@@ -180,7 +171,7 @@
 +                        LogMessageVerb(X_INFO, 1,
 +                            " Modesetting driven device \"%s\" with the required PCI bus id %u@%u:%u:%u has already been claimed by \"%s\".\n",
 +                            msOther, pci_ms.domain, pci_ms.bus, pci_ms.dev, pci_ms.func,
-+                            pent->devices[0]->identifier);
++                            owner);
 +                        return FALSE;
 +                    }
 +                    else
@@ -195,10 +186,10 @@
              /* This DRI device has been claimed already */
 -                    LogMessageVerb(X_INFO, 1,
 -                        " DRI device \"%s\" has already been claimed by \"%s\".\n",
--                        msPath, pent->devices[0]->identifier);
+-                        msPath, owner);
 +            LogMessageVerb(X_INFO, 1,
 +                " DRI device \"%s\" has already been claimed by \"%s\".\n",
-+                msPath, pent->devices[0]->identifier);
++                msPath, owner);
              return FALSE;
          }
      }

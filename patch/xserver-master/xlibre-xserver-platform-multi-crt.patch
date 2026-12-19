@@ -19,7 +19,7 @@ index 1fd4514a3..ce3a0fa25 100644
 @@ -490,28 +490,92 @@ static Bool doPlatformProbe(struct xf86_platform_device *dev, DriverPtr drvp,
                              GDevPtr gdev, int flags, intptr_t match_data)
  {
-     Bool foundScreen = FALSE;
+     bool foundScreen = FALSE;
 -    int entity;
 +    int entity = -1;
 +    struct pci_device *pPci;
@@ -123,8 +123,11 @@ index 1fd4514a3..ce3a0fa25 100644
          }
      }
  
-@@ -525,8 +589,12 @@ static Bool doPlatformProbe(struct xf86_platform_device *dev, DriverPtr drvp,
- 
+@@ -525,15 +589,19 @@ static Bool doPlatformProbe(struct xf86_platform_device *dev, DriverPtr drvp,
+ #ifdef XF86_PROC_VECTOR_DEBUG
+         xf86ProcVectorDebugSnapshot proc_vector_snapshot;
+         xf86ProcVectorDebugBegin(&proc_vector_snapshot);
+ #endif
          if (drvp->platformProbe(drvp, entity, flags, dev, match_data))
              foundScreen = TRUE;
 -        else
@@ -134,9 +137,12 @@ index 1fd4514a3..ce3a0fa25 100644
 +                drvp->driverName, dev->attribs->path);
              xf86UnclaimPlatformSlot(dev, gdev);
 +        }
+ #ifdef XF86_PROC_VECTOR_DEBUG
+         xf86ProcVectorDebugEnd(&proc_vector_snapshot, drvp->driverName,
+                                "platformProbe");
+ #endif
      }
      return foundScreen;
  }
 -- 
 2.47.1
-

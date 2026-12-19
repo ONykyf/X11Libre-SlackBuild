@@ -17,7 +17,7 @@ diff --git a/hw/xfree86/common/xf86pciBus.c b/hw/xfree86/common/xf86pciBus.c
 index 9e697146e..bceb3094f 100644
 --- a/hw/xfree86/common/xf86pciBus.c
 +++ b/hw/xfree86/common/xf86pciBus.c
-@@ -508,48 +508,87 @@ xf86PciProbeDev(DriverPtr drvp)
+@@ -508,56 +508,95 @@ xf86PciProbeDev(DriverPtr drvp)
                  && PCI_ID_COMPARE(devices[j].device_id, device_id)
                  && ((devices[j].device_class_mask & pPci->device_class)
                      == devices[j].device_class)) {
@@ -110,6 +110,10 @@ index 9e697146e..bceb3094f 100644
  
 -                if (entry != -1) {
 +                if ((entry != -1) && (devList[i]->screen == 0)) {
+ #ifdef XF86_PROC_VECTOR_DEBUG
+                     xf86ProcVectorDebugSnapshot proc_vector_snapshot;
+                     xf86ProcVectorDebugBegin(&proc_vector_snapshot);
+ #endif
                      if ((*drvp->PciProbe) (drvp, entry, pPci,
                                             devices[j].match_data)) {
                          foundScreen = TRUE;
@@ -121,9 +125,12 @@ index 9e697146e..bceb3094f 100644
 +                            drvp->driverName, pPci->bus, pPci->dev, pPci->func);
                          xf86UnclaimPciSlot(pPci, devList[i]);
 +                    }
+ #ifdef XF86_PROC_VECTOR_DEBUG
+                     xf86ProcVectorDebugEnd(&proc_vector_snapshot, drvp->driverName,
+                                            "PciProbe");
+ #endif
                  }
  
                  break;
 -- 
 2.47.1
-

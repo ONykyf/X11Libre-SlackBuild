@@ -9,10 +9,10 @@
  .B OutputClass
  specific kinds of
  .B Option
-@@ -1374,26 +1374,57 @@
- .RE
+@@ -1374,24 +1374,57 @@
++ .RE
  .PP
- .TP 7
++ .TP 7
 +.BI "Option \*qIgnoreABI\*q \*q" boolean \*q
 +If set, this option makes driver loader ignore module ABI, which may be necessary
 +to use legacy proprietary NVidia drivers. If
@@ -83,19 +83,19 @@
 -entry in an
 -.B OutputClass
 -for a
--.I driver
--, then only the
-+then only the
+-.IR driver ,
+ then only the
  .I standard
  path \(lq@modulepath@\(rq is searched from now on. It there no
  .B ModulePath
-@@ -1417,6 +1445,8 @@
+@@ -1446,6 +1474,8 @@
  .I overrides
  search path for a
- .I driver
-+ond/or
-+.I modules
- , not
+-.IR driver ,
++.IR driver
++and/or
++.IR modules ,
+ not
  .I extends
  it.
 @@ -1425,13 +1455,15 @@

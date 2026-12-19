@@ -1,0 +1,22 @@
+--- xf86-video-intel-xlibre-xf86-video-intel-25.0.2/src/uxa/intel_hwmc.c.orig	2026-12-19 22:53:52.333123033 +0200
++++ xf86-video-intel-xlibre-xf86-video-intel-25.0.2/src/uxa/intel_hwmc.c	2026-12-19 22:56:02.260101473 +0200
+@@ -194,7 +194,9 @@
+ 	const char *name;
+ 	char buf[64];
+ 
++#ifdef INTEL_XVMC
+ 	if (!intel->XvMCEnabled)
++#endif
+ 		return FALSE;
+ 
+ 	/* Needs KMS support. */
+@@ -245,7 +247,9 @@
+ 			   "[XvMC] %s driver initialized.\n",
+ 			   name);
+ 	} else {
++#ifdef INTEL_XVMC
+ 		intel->XvMCEnabled = FALSE;
++#endif
+ 		xf86DrvMsg(scrn->scrnIndex, X_INFO,
+ 			   "[XvMC] Failed to initialize XvMC.\n");
+ 		return FALSE;
